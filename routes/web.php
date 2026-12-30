@@ -10,4 +10,8 @@ Route::get('/', function () {
 
 Route::resource('members', MemberController::class);
 Route::resource('membership-plans', MembershipPlanController::class);
+Route::get('/subscriptions/expiring',
+    [SubscriptionController::class, 'expiring'])
+    ->name('subscriptions.expiring');
+
 Route::resource('subscriptions', SubscriptionController::class);
