@@ -114,6 +114,19 @@ class SubscriptionController extends Controller
         return redirect()->route('subscriptions.index')
             ->with('success', 'Subscription updated successfully.');
     }
+    public function expiring()
+{
+    $today = today();
+
+    $subscriptions = Subscription::with(['member', 'membershipPlan'])
+        ->whereDate('start_date', '<=', $today)
+        ->whereDate('end_date', '>=', $today)
+        ->whereDate('end_date', '<=', $today->copy()->addDays(7))
+        ->orderBy('end_date', 'asc')
+        ->get();
+
+    return view('subscriptions.expiring', compact('subscriptions'));
+}
 
     public function destroy(Subscription $subscription)
     {
